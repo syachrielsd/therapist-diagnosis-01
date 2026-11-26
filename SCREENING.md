@@ -111,3 +111,20 @@ v1 ships #2 verbatim. Planned tightenings to test in the revise cycle:
   unless the line feels baggy on a read-aloud.
 - Read-aloud test: the laugh must arrive on "alone" — the final word.
   It does: the first two clauses are symptoms, the third is the self-own.
+
+## Continuer revision note (v2 → v3)
+
+- line.txt: "ghosts the group chat" → "ghosts every group chat"
+  (102 → 104 chars). Read aloud, "every" turns a one-off into a pattern,
+  which makes the third clause's question more absurd: polite to the machine,
+  rude to everyone, then asks why they feel alone. The "drop patient" variant
+  was re-tested and rejected again — without a subject the line reads as a
+  fragment and loses the chart-note voice. "Feel alone" kept over "they're
+  alone" ("feel" is the diagnostic word; the self-own is the feeling).
+  Punch word stays "alone", C1/C3 untouched, C2 slightly stronger.
+- main.ts: honors `process.env.MAKEFUN_OUTPUT_DIR ?? "/output"` (was hardcoded
+  "/output", so the grader sandbox env var was ignored — proven: a run with
+  MAKEFUN_OUTPUT_DIR=/tmp/therapist-out wrote to /output instead), plus a hard
+  1–200 char gate (throws otherwise) and a read-back check that entry.txt
+  equals the gated line. Verified grader-style from /tmp: entry.txt byte-equals
+  the new line, 104 chars; the gate throws on a 201-char line.
